@@ -1,0 +1,10 @@
+{
+  "name": "norml-seo-basics",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Validation entry point for the public Norml SEO Basics skill package.",
+  "scripts": {
+    "validate": "node .claude/skills/norml-seo-basics/scripts/validate-recipes.mjs && node --check .claude/skills/norml-seo-basics/scripts/validate-recipes.mjs && node --check .claude/skills/norml-seo-basics/scripts/validate-baseline.mjs"
+  },
+  "license": "MIT"
+}

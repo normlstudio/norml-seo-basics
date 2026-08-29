@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Norml SEO Basics — skill guide</title>
+<style>
+  :root{
+    --ink:#18181b; --ink-2:#3f3f46; --muted:#71717a; --faint:#a1a1aa;
+    --line:#e4e4e7; --line-2:#d4d4d8; --paper:#ffffff; --bg:#f4f4f5;
+    --lime:#c5f04b; --lime-deep:#aadb2e;
+    --sans:system-ui,-apple-system,'Segoe UI',sans-serif;
+    --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{
+    font-family:var(--sans); color:var(--ink); background:var(--bg);
+    line-height:1.5; font-feature-settings:"cv02","cv03","cv04","cv11";
+    padding:clamp(16px,4vw,56px) clamp(12px,4vw,32px); display:flex; justify-content:center;
+  }
+  .card{
+    width:100%; max-width:880px; background:var(--paper);
+    border:1px solid var(--line); border-radius:18px;
+    box-shadow:0 1px 2px rgba(24,24,27,.04),0 12px 40px -12px rgba(24,24,27,.10);
+    overflow:hidden; animation:rise .5s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.card{animation:none}}
+  .crumb{display:flex; align-items:center; gap:8px; padding:16px clamp(20px,4vw,40px) 0;
+    font:500 11.5px/1 var(--mono); letter-spacing:.02em; color:var(--faint); text-transform:uppercase}
+  .crumb b{color:var(--muted);font-weight:600}
+  header{padding:14px clamp(20px,4vw,40px) 26px; border-bottom:1px solid var(--line)}
+  .titlerow{display:flex; align-items:flex-start; justify-content:space-between; gap:16px}
+  h1{font:700 clamp(26px,4.6vw,38px)/1.05 var(--mono); letter-spacing:-.02em; word-break:break-word}
+  .ver{flex:none; display:inline-flex; align-items:center; gap:7px; font:600 12px/1 var(--mono);
+    color:var(--ink-2); background:var(--bg); border:1px solid var(--line); padding:7px 11px;
+    border-radius:999px; white-space:nowrap; margin-top:6px}
+  .ver .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(197,240,75,.25)}
+  .pitch{margin-top:16px; font-size:clamp(16px,2.4vw,19px); line-height:1.45; color:var(--ink-2); max-width:62ch}
+  .pitch .mk{background:linear-gradient(transparent 58%, var(--lime) 58%, var(--lime) 92%, transparent 92%);
+    padding:0 1px; font-weight:600; color:var(--ink)}
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+  .tag{font:500 11.5px/1 var(--mono); color:var(--muted); background:var(--bg); border:1px solid var(--line);
+    padding:6px 10px; border-radius:7px}
+  .tag b{color:var(--ink-2);font-weight:600}
+  section{padding:24px clamp(20px,4vw,40px)}
+  section + section{border-top:1px solid var(--line)}
+  .lbl{display:flex; align-items:center; gap:8px; margin-bottom:16px; font:600 11.5px/1 var(--mono);
+    letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+  .lbl::before{content:""; width:9px; height:9px; border-radius:2px; background:var(--lime); flex:none}
+  .prose{font-size:15.5px; line-height:1.6; color:var(--ink-2); max-width:64ch}
+  .prose + .prose{margin-top:12px}
+  .flow{display:flex; flex-wrap:wrap; align-items:stretch; gap:8px}
+  .step{flex:1 1 120px; min-width:120px; background:var(--paper); border:1px solid var(--line-2);
+    border-radius:11px; padding:13px 14px; position:relative}
+  .step .n{font:600 10.5px/1 var(--mono); color:var(--faint); letter-spacing:.05em}
+  .step .t{margin-top:7px; font-weight:600; font-size:14px; color:var(--ink)}
+  .step .d{margin-top:3px; font-size:12px; color:var(--muted); line-height:1.4}
+  .step:not(:last-child)::after{content:""; position:absolute; right:-9px; top:50%; width:9px;
+    border-top:1px solid var(--line-2); z-index:2}
+  @media(max-width:900px){.step{flex-basis:calc(50% - 4px); min-width:240px}}
+  @media(max-width:560px){.step{flex:1 1 100%}
+    .step:not(:last-child)::after{right:auto; left:24px; top:auto; bottom:-9px; width:0; height:9px;
+      border-top:0; border-left:1px solid var(--line-2)}}
+  .cmds{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  @media(max-width:560px){.cmds{grid-template-columns:1fr}}
+  .cmd{display:flex; align-items:center; gap:10px; padding:11px 13px; background:var(--bg);
+    border:1px solid var(--line); border-radius:9px; border-left:3px solid var(--lime)}
+  .cmd .q{font:600 13px/1 var(--mono); color:var(--faint); flex:none}
+  .cmd .x{font:500 13.5px/1.3 var(--sans); color:var(--ink-2)}
+  .sublede{font-size:14px; line-height:1.55; color:var(--muted); max-width:64ch; margin:-6px 0 16px}
+  .sublede b{color:var(--ink-2); font-weight:600}
+  .note{display:flex; gap:12px; padding:15px 17px; background:var(--bg); border:1px solid var(--line);
+    border-left:3px solid var(--lime); border-radius:11px; font-size:14.5px; line-height:1.55; color:var(--ink-2); max-width:64ch}
+  .note b{color:var(--ink); font-weight:600}
+  .caps{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  @media(max-width:560px){.caps{grid-template-columns:1fr}}
+  .cap{background:var(--paper); border:1px solid var(--line-2); border-radius:11px; padding:13px 14px}
+  .cap .ch{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .cap .ct{font-weight:600; font-size:14px; color:var(--ink)}
+  .cap .cd{margin-top:5px; font-size:12.5px; line-height:1.5; color:var(--muted)}
+  .pill{font:600 9.5px/1 var(--mono); letter-spacing:.04em; padding:4px 7px; border-radius:6px;
+    white-space:nowrap; text-transform:uppercase; flex:none}
+  .pill.ok{color:#3f6212; background:rgba(197,240,75,.32); border:1px solid var(--lime-deep)}
+  .pill.dep{color:var(--muted); background:var(--bg); border:1px solid var(--line-2)}
+  .architecture{border-top:1px solid var(--line-2); font-family:var(--mono)}
+  .architecture-root{padding:11px 12px; color:var(--ink); background:var(--bg); border-bottom:1px solid var(--line);
+    font-size:12.5px; font-weight:700; overflow-wrap:anywhere}
+  .architecture-items{display:flex; flex-direction:column}
+  .architecture-item{display:grid; grid-template-columns:minmax(150px,.8fr) minmax(0,1.6fr); gap:18px;
+    align-items:baseline; padding:11px 12px; border-bottom:1px solid var(--line)}
+  .architecture-item code{font:600 12.5px/1.4 var(--mono); color:var(--ink); overflow-wrap:anywhere}
+  .architecture-item span{font:500 12.5px/1.5 var(--sans); color:var(--muted)}
+  .architecture-item span b{color:var(--ink-2); font-weight:600}
+  .architecture-note{margin-top:11px; color:var(--muted); font-size:12.5px; line-height:1.5; max-width:64ch}
+  .architecture-note b{color:var(--ink-2); font-weight:600}
+  @media(max-width:560px){
+    .architecture-item{grid-template-columns:1fr; gap:3px}
+  }
+  .limits{display:flex; flex-direction:column; gap:10px}
+  .limit{display:flex; gap:11px; font-size:14px; line-height:1.5; color:var(--ink-2); max-width:66ch}
+  .limit::before{content:"×"; color:var(--faint); font:600 13px/1.45 var(--mono); flex:none}
+  .limit b{color:var(--ink); font-weight:600}
+  .graph-wrap{border:1px solid var(--line); border-radius:14px; background:var(--paper); padding:6px}
+  svg{display:block; width:100%; height:auto}
+  .graph-mobile{display:none}
+  @media(max-width:900px){
+    .graph-desktop{display:none}
+    .graph-mobile{display:block}
+    .graph-mobile-current{display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:13px 14px; border:2px solid var(--lime-deep); border-radius:11px; background:var(--ink);
+      color:var(--paper); font:700 13.5px/1.3 var(--mono)}
+    .graph-mobile-current small{flex:none; color:var(--lime); font:600 10.5px/1 var(--mono);
+      letter-spacing:.03em; text-transform:uppercase}
+    .graph-mobile-edges{display:grid; gap:8px; margin-top:8px}
+    .graph-mobile-edge{padding:12px 13px; border:1px solid var(--line-2); border-radius:10px;
+      background:var(--paper)}
+    .graph-mobile-node{display:block; color:var(--ink); font:600 13px/1.35 var(--mono);
+      overflow-wrap:anywhere}
+    .graph-mobile-relation{display:block; margin-top:5px; color:var(--muted); font-size:12px; line-height:1.45}
+    .graph-mobile-relation b{color:var(--ink-2); font-weight:600}
+  }
+  .legend{display:flex; flex-wrap:wrap; gap:14px 20px; margin-top:14px; font:500 12px/1 var(--mono); color:var(--muted)}
+  .legend span{display:inline-flex; align-items:center; gap:7px}
+  .legend i{width:18px; height:0; border-top:2px solid var(--line-2); display:inline-block}
+  .legend i.in{border-top-color:var(--lime-deep)}
+  footer{padding:16px clamp(20px,4vw,40px); background:var(--bg); border-top:1px solid var(--line);
+    min-height:80px; display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between;
+    gap:8px; font:500 11.5px/1.5 var(--mono); color:var(--faint)}
+  footer a{color:var(--muted); text-decoration:none; border-bottom:1px solid var(--line-2)}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="crumb"><b>norml-seo-basics</b> · skill guide · for humans</div>
+  <header>
+    <div class="titlerow">
+      <h1>Norml SEO Basics</h1>
+      <span class="ver"><span class="dot"></span>v1.0.0</span>
+    </div>
+    <p class="pitch">Makes a public website <span class="mk">mechanically search-ready</span> through dependency-aware recipes, one owner per output, live verification, and a durable local report.</p>
+    <div class="tags"><span class="tag"><b>For:</b> Site owners, developers, and SEO operators</span><span class="tag"><b>Acts on:</b> a public website and its search/measurement baseline</span><span class="tag">14 recipes · 2 modes</span></div>
+  </header>
+  <section><div class="lbl">The problem</div><p class="prose">Launch SEO often becomes a pile of unrelated settings: indexability conflicts, metadata has two owners, Analytics is installed twice, and the sitemap in robots.txt does not match the webmaster properties.</p><p class="prose">Saved admin settings are not proof that the public site is correct, and ad hoc fixes leave no durable record of dependencies, account ownership, consent, rollback, or verification.</p><p class="prose">This skill turns the baseline into 14 one-concern recipes, expands real dependencies, audits or fixes selected work, verifies the public result, and records one reproducible state.</p></section>
+  <section><div class="lbl">Terminal skill</div><div class="note"><span>Runs in <b>Claude Code, Codex, or Gemini CLI</b>. Analyze-only can start from a public URL; fix mode uses the target's supported API, CLI, repository, or authorized admin surface. Secrets never enter chat or project files.</span></div></section>
+  <section><div class="lbl">What it covers</div><p class="sublede">The full baseline is broad enough for launch mechanics and deliberately stops before research, content strategy, or an advanced audit.</p><div class="caps"><div class="cap"><div class="ch"><span class="ct">Search access</span><span class="pill ok">required</span></div><div class="cd">Indexability, canonical host, sitemap/robots, Search Console, and Bing.</div></div><div class="cap"><div class="ch"><span class="ct">Metadata</span><span class="pill ok">one owner</span></div><div class="cd">Title, description, robots, canonical, Open Graph, and Twitter output.</div></div><div class="cap"><div class="ch"><span class="ct">Measurement</span><span class="pill ok">through GTM</span></div><div class="cd">Tag Manager, consent, Google Analytics, and optional Clarity without duplicates.</div></div><div class="cap"><div class="ch"><span class="ct">Identity assets</span><span class="pill ok">approved bytes</span></div><div class="cd">Favicon family, manifest, social image, and truthful base schema.</div></div><div class="cap"><div class="ch"><span class="ct">WordPress profile</span><span class="pill ok">conditional</span></div><div class="cd">Rank Math, Media Library alt text, plugin checksums, and WordPress sitemap ownership.</div></div><div class="cap"><div class="ch"><span class="ct">Deep SEO strategy</span><span class="pill dep">separate work</span></div><div class="cd">No keyword research, broad crawl/CWV audit, content program, or advanced schema build.</div></div></div></section>
+  <section><div class="lbl">Inside the skill</div><p class="sublede">The package separates routing, one-concern recipes, authorization modes, shared standards, deterministic validators, and acceptance gates.</p><div class="architecture"><div class="architecture-root">norml-seo-basics/</div><div class="architecture-items"><div class="architecture-item"><code>SKILL.md</code><span>runtime router, recipe catalog, and end-to-end baseline workflow</span></div><div class="architecture-item"><code>recipes/</code><span>14 independent concerns with inputs, ownership, procedure, verification, rollback, and hard stops</span></div><div class="architecture-item"><code>processes/</code><span>read-only versus authorized-fix behavior</span></div><div class="architecture-item"><code>standards/</code><span>shared baseline contract and non-negotiable hard stops</span></div><div class="architecture-item"><code>scripts/</code><span>dependency/catalog validator and live WordPress baseline validator</span></div><div class="architecture-item"><code>qa/ + templates/</code><span>layered completion gate and reusable report/configuration files</span></div></div></div><p class="architecture-note">Installed source stays separate from the per-site .seo-basics/ report and QA evidence.</p></section>
+  <section><div class="lbl">How it flows</div><div class="flow"><div class="step"><div class="n">01</div><div class="t">Resolve</div><div class="d">Canonical target, platform, access, and project rules.</div></div><div class="step"><div class="n">02</div><div class="t">Inventory</div><div class="d">Current public output and one owner per concern.</div></div><div class="step"><div class="n">03</div><div class="t">Select</div><div class="d">Named recipes or full baseline plus dependencies.</div></div><div class="step"><div class="n">04</div><div class="t">Audit or fix</div><div class="d">Read-only report or backup-first implementation.</div></div><div class="step"><div class="n">05</div><div class="t">Verify</div><div class="d">HTTP, browser, providers, assets, schema, and parity.</div></div><div class="step"><div class="n">06</div><div class="t">Record</div><div class="d">.seo-basics/seo-basics.md plus machine evidence.</div></div></div></section>
+  <section><div class="lbl">Say this to Claude</div><div class="cmds"><div class="cmd"><span class="q">&ldquo;</span><span class="x">audit SEO basics for this public site</span></div><div class="cmd"><span class="q">&ldquo;</span><span class="x">run SEO basics and fix the safe failures</span></div><div class="cmd"><span class="q">&ldquo;</span><span class="x">connect Search Console and Bing without duplicate properties</span></div><div class="cmd"><span class="q">&ldquo;</span><span class="x">set up GTM, consent, Analytics, and Clarity correctly</span></div><div class="cmd"><span class="q">&ldquo;</span><span class="x">fix the sitemap and robots.txt mismatch</span></div><div class="cmd"><span class="q">&ldquo;</span><span class="x">review Rank Math and every WordPress image alt value</span></div><div class="cmd"><span class="q">&ldquo;</span><span class="x">verify the favicon, social image, and base schema</span></div><div class="cmd"><span class="q">&ldquo;</span><span class="x">reconcile the live site with the existing SEO basics report</span></div></div></section>
+  <section><div class="lbl">What it does not do</div><div class="limits"><div class="limit"><span><b>Full technical audit</b> — no broad crawl, Core Web Vitals, internal-link, or hreflang engagement.</span></div><div class="limit"><span><b>Keyword/content strategy</b> — no research, content plan, bulk metadata, or publishing workflow.</span></div><div class="limit"><span><b>Invent business facts</b> — no guessed identity, NAP, offers, reviews, schema claims, consent decisions, or provider IDs.</span></div><div class="limit"><span><b>Bypass ownership or access</b> — missing access blocks that recipe; it never justifies a duplicate property or secret in chat.</span></div></div></section>
+
+  <footer>
+    <span>Covers SKILL.md v1.0.0 · generated 2026-08-28</span>
+    <span>deep reference → <a href="readme.md">readme.md</a> · run it → <a href="SKILL.md">SKILL.md</a></span>
+  </footer>
+</main>
+</body>
+</html>

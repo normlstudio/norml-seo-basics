@@ -1,0 +1,76 @@
+{
+  "skill": "norml-seo-basics",
+  "title": "Norml SEO Basics",
+  "version": "1.0.0",
+  "repo": "norml-seo-basics",
+  "audience": "Site owners, developers, and SEO operators",
+  "actsOn": "a public website and its search/measurement baseline",
+  "badge": "14 recipes · 2 modes",
+  "pitch": "Makes a public website mechanically search-ready through dependency-aware recipes, one owner per output, live verification, and a durable local report.",
+  "pitchMark": "mechanically search-ready",
+  "problem": [
+    "Launch SEO often becomes a pile of unrelated settings: indexability conflicts, metadata has two owners, Analytics is installed twice, and the sitemap in robots.txt does not match the webmaster properties.",
+    "Saved admin settings are not proof that the public site is correct, and ad hoc fixes leave no durable record of dependencies, account ownership, consent, rollback, or verification.",
+    "This skill turns the baseline into 14 one-concern recipes, expands real dependencies, audits or fixes selected work, verifies the public result, and records one reproducible state."
+  ],
+  "callout": {
+    "label": "Terminal skill",
+    "text": "Runs in **Claude Code, Codex, or Gemini CLI**. Analyze-only can start from a public URL; fix mode uses the target's supported API, CLI, repository, or authorized admin surface. Secrets never enter chat or project files."
+  },
+  "capabilities": {
+    "label": "What it covers",
+    "lede": "The full baseline is broad enough for launch mechanics and deliberately stops before research, content strategy, or an advanced audit.",
+    "items": [
+      { "name": "Search access", "tag": "required", "ok": true, "desc": "Indexability, canonical host, sitemap/robots, Search Console, and Bing." },
+      { "name": "Metadata", "tag": "one owner", "ok": true, "desc": "Title, description, robots, canonical, Open Graph, and Twitter output." },
+      { "name": "Measurement", "tag": "through GTM", "ok": true, "desc": "Tag Manager, consent, Google Analytics, and optional Clarity without duplicates." },
+      { "name": "Identity assets", "tag": "approved bytes", "ok": true, "desc": "Favicon family, manifest, social image, and truthful base schema." },
+      { "name": "WordPress profile", "tag": "conditional", "ok": true, "desc": "Rank Math, Media Library alt text, plugin checksums, and WordPress sitemap ownership." },
+      { "name": "Deep SEO strategy", "tag": "separate work", "ok": false, "desc": "No keyword research, broad crawl/CWV audit, content program, or advanced schema build." }
+    ]
+  },
+  "architecture": {
+    "label": "Inside the skill",
+    "lede": "The package separates routing, one-concern recipes, authorization modes, shared standards, deterministic validators, and acceptance gates.",
+    "root": "norml-seo-basics/",
+    "items": [
+      { "path": "SKILL.md", "role": "runtime router, recipe catalog, and end-to-end baseline workflow" },
+      { "path": "recipes/", "role": "14 independent concerns with inputs, ownership, procedure, verification, rollback, and hard stops" },
+      { "path": "processes/", "role": "read-only versus authorized-fix behavior" },
+      { "path": "standards/", "role": "shared baseline contract and non-negotiable hard stops" },
+      { "path": "scripts/", "role": "dependency/catalog validator and live WordPress baseline validator" },
+      { "path": "qa/ + templates/", "role": "layered completion gate and reusable report/configuration files" }
+    ],
+    "note": "Installed source stays separate from the per-site .seo-basics/ report and QA evidence."
+  },
+  "flow": [
+    { "t": "Resolve", "d": "Canonical target, platform, access, and project rules." },
+    { "t": "Inventory", "d": "Current public output and one owner per concern." },
+    { "t": "Select", "d": "Named recipes or full baseline plus dependencies." },
+    { "t": "Audit or fix", "d": "Read-only report or backup-first implementation." },
+    { "t": "Verify", "d": "HTTP, browser, providers, assets, schema, and parity." },
+    { "t": "Record", "d": ".seo-basics/seo-basics.md plus machine evidence." }
+  ],
+  "commands": [
+    "audit SEO basics for this public site",
+    "run SEO basics and fix the safe failures",
+    "connect Search Console and Bing without duplicate properties",
+    "set up GTM, consent, Analytics, and Clarity correctly",
+    "fix the sitemap and robots.txt mismatch",
+    "review Rank Math and every WordPress image alt value",
+    "verify the favicon, social image, and base schema",
+    "reconcile the live site with the existing SEO basics report"
+  ],
+  "limits": {
+    "label": "What it does not do",
+    "items": [
+      "**Full technical audit** — no broad crawl, Core Web Vitals, internal-link, or hreflang engagement.",
+      "**Keyword/content strategy** — no research, content plan, bulk metadata, or publishing workflow.",
+      "**Invent business facts** — no guessed identity, NAP, offers, reviews, schema claims, consent decisions, or provider IDs.",
+      "**Bypass ownership or access** — missing access blocks that recipe; it never justifies a duplicate property or secret in chat."
+    ]
+  },
+  "covers": "1.0.0",
+  "generated": "2026-08-28",
+  "hasHumanMd": true
+}
